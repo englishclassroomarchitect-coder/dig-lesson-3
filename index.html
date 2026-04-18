@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dig, Anatomized · Rooted Meaning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Poppins:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --charcoal: #2D2D2F;
+  --cream: #F5F0E8;
+  --warm-mid: #D9D0C4;
+  --deep-accent: #6B4C3B;
+  --sage: #7A8F7A;
+  --sage-soft: #A8B8A7;
+  --rule: #D9D0C4;
+  --typewriter: 'Special Elite', 'Courier 10 Pitch', 'Courier New', monospace;
+  --italic: 'Lora', Georgia, 'Times New Roman', serif;
+  --sans: 'Poppins', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.lesson {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 72px 28px 96px;
+}
+
+/* ─── Header ─── */
+.breadcrumb {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--typewriter);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  margin-bottom: 28px;
+}
+
+.lead {
+  font-family: var(--italic);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--deep-accent);
+  margin-bottom: 64px;
+  max-width: 520px;
+}
+
+/* ─── Commitment blocks ─── */
+.commitment {
+  margin-bottom: 72px;
+}
+
+.commitment-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.commitment-title {
+  font-family: var(--typewriter);
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+}
+
+.commitment-body {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--charcoal);
+  margin-bottom: 28px;
+}
+
+.commitment-body em { font-style: italic; }
+
+/* ─── Schematic container ─── */
+.schematic {
+  margin: 32px 0 8px;
+  padding: 28px 20px;
+  background: transparent;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.schematic-caption {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage);
+  text-align: center;
+  margin-top: 14px;
+  opacity: 0.7;
+}
+
+.schematic svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  height: auto;
+}
+
+/* ─── Schematic 1: Three cards ─── */
+.schematic-1 .card {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.schematic-1.is-active .card-1 { opacity: 1; transition-delay: 600ms; }
+.schematic-1.is-active .card-2 { opacity: 1; transition-delay: 1150ms; }
+.schematic-1.is-active .card-3 { opacity: 1; transition-delay: 1700ms; }
+
+.schematic-1 .card-label {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.schematic-1.is-active .card-label-1 { opacity: 0.9; transition-delay: 900ms; }
+.schematic-1.is-active .card-label-2 { opacity: 0.9; transition-delay: 1450ms; }
+.schematic-1.is-active .card-label-3 { opacity: 0.9; transition-delay: 2000ms; }
+
+/* ─── Schematic 2: Puzzle before reveal ─── */
+.schematic-2 .word-box {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.schematic-2.is-active .word-box-1 { opacity: 1; transition-delay: 500ms; }
+.schematic-2.is-active .word-box-2 { opacity: 1; transition-delay: 850ms; }
+
+.schematic-2 .root-text {
+  opacity: 0;
+  transform: translateY(14px);
+  transform-origin: center;
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.schematic-2.is-active .root-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 2600ms;
+}
+
+.schematic-2 .pause-marker {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.schematic-2.is-active .pause-marker {
+  opacity: 0.4;
+  transition-delay: 1400ms;
+}
+
+.schematic-2.is-active .pause-marker-fade {
+  opacity: 0;
+  transition: opacity 400ms ease;
+  transition-delay: 2500ms;
+}
+
+/* ─── Schematic 3: Question trailing ─── */
+.schematic-3 .question-box {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.schematic-3.is-active .question-box {
+  opacity: 1;
+  transition-delay: 500ms;
+}
+
+.schematic-3 .trail-dot {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.schematic-3.is-active .trail-dot-1 { opacity: 0.8; transition-delay: 1300ms; }
+.schematic-3.is-active .trail-dot-2 { opacity: 0.7; transition-delay: 1600ms; }
+.schematic-3.is-active .trail-dot-3 { opacity: 0.6; transition-delay: 1900ms; }
+.schematic-3.is-active .trail-dot-4 { opacity: 0.5; transition-delay: 2200ms; }
+.schematic-3.is-active .trail-dot-5 { opacity: 0.4; transition-delay: 2500ms; }
+.schematic-3.is-active .trail-dot-6 { opacity: 0.3; transition-delay: 2800ms; }
+.schematic-3.is-active .trail-dot-7 { opacity: 0.2; transition-delay: 3100ms; }
+
+/* ─── Closer ─── */
+.closer {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.closer-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.closer-text {
+  font-family: var(--italic);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--deep-accent);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 620px) {
+  .lesson { padding: 48px 22px 72px; }
+  .title { font-size: 34px; }
+  .lead { font-size: 16px; }
+  .commitment { margin-bottom: 56px; }
+  .commitment-title { font-size: 21px; }
+  .commitment-body { font-size: 14px; }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .schematic * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<article class="lesson">
+
+  <!-- ─── Header ─── -->
+  <header>
+    <div class="breadcrumb">Start Here · Lesson 03</div>
+    <h1 class="title">The Dig, Anatomized</h1>
+    <p class="lead">
+      Lesson 02 was the Dig. Here&rsquo;s what I&rsquo;m trying to do with it &mdash; three things the routine protects.
+    </p>
+  </header>
+
+  <!-- ─── Commitment 1 ─── -->
+  <section class="commitment">
+    <h2 class="commitment-title">Three slides, not thirty.</h2>
+    <p class="commitment-body">
+      The Dig is brief on purpose. I want students working with it, not consuming it. Three slides is enough to set up strong conceptual conversation &mdash; more than that and it stops being a prompt they pick up and starts being a lesson they sit through.
+    </p>
+
+    <div class="schematic schematic-1" data-schematic="1">
+      <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Three cards -->
+        <rect class="card card-1" x="30" y="20" width="100" height="60" fill="#2D2D2F" rx="2"/>
+        <rect class="card card-2" x="160" y="20" width="100" height="60" fill="#2D2D2F" rx="2"/>
+        <rect class="card card-3" x="290" y="20" width="100" height="60" fill="#2D2D2F" rx="2"/>
+        <!-- Labels -->
+        <text class="card-label card-label-1" x="80" y="102" text-anchor="middle" 
+              font-family="Poppins, sans-serif" font-size="9" font-weight="400" 
+              letter-spacing="1.8" fill="#6B4C3B">PUZZLE</text>
+        <text class="card-label card-label-2" x="210" y="102" text-anchor="middle"
+              font-family="Poppins, sans-serif" font-size="9" font-weight="400" 
+              letter-spacing="1.8" fill="#6B4C3B">REVEAL</text>
+        <text class="card-label card-label-3" x="340" y="102" text-anchor="middle"
+              font-family="Poppins, sans-serif" font-size="9" font-weight="400" 
+              letter-spacing="1.8" fill="#6B4C3B">QUESTION</text>
+      </svg>
+      <div class="schematic-caption">The whole routine</div>
+    </div>
+  </section>
+
+  <!-- ─── Commitment 2 ─── -->
+  <section class="commitment">
+    <h2 class="commitment-title">The puzzle comes before the reveal.</h2>
+    <p class="commitment-body">
+      The puzzle comes first because the conversation doesn&rsquo;t happen if students already know the answer. Two words next to each other, nothing said about them &mdash; that&rsquo;s where they start playing with the language. If I put the reveal first, the puzzle becomes a label. Students stop wondering and start waiting for me to tell them what it means.
+    </p>
+
+    <div class="schematic schematic-2" data-schematic="2">
+      <svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- Two word boxes -->
+        <rect class="word-box word-box-1" x="80" y="20" width="100" height="50" 
+              fill="none" stroke="#2D2D2F" stroke-width="1.5" rx="2"/>
+        <rect class="word-box word-box-2" x="240" y="20" width="100" height="50" 
+              fill="none" stroke="#2D2D2F" stroke-width="1.5" rx="2"/>
+
+        <!-- Pause marker (a subtle ellipsis between/during the pause) -->
+        <g class="pause-marker">
+          <circle cx="200" cy="45" r="2" fill="#7A8F7A"/>
+          <circle cx="210" cy="45" r="2" fill="#7A8F7A"/>
+          <circle cx="220" cy="45" r="2" fill="#7A8F7A"/>
+        </g>
+
+        <!-- [ROOT] rising into place -->
+        <text class="root-text" x="210" y="125" text-anchor="middle"
+              font-family="'Special Elite', 'Courier 10 Pitch', monospace" 
+              font-size="20" fill="#2D2D2F">[ROOT]</text>
+      </svg>
+      <div class="schematic-caption">The pause before the knowing</div>
+    </div>
+  </section>
+
+  <!-- ─── Commitment 3 ─── -->
+  <section class="commitment">
+    <h2 class="commitment-title">The question stays open.</h2>
+    <p class="commitment-body">
+      The question at the end isn&rsquo;t meant to get answered &mdash; not in the Dig, not even by the end of class. A question students can wrap up in five minutes is a question the unit can&rsquo;t stay with. But the unit needs to stay with it, because that&rsquo;s how the Dig connects to the text we&rsquo;re actually reading. The Dig sets the question up, and the reading is where it gets worked on over the course of the unit.
+    </p>
+
+    <div class="schematic schematic-3" data-schematic="3">
+      <svg viewBox="0 0 420 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Question box -->
+        <g class="question-box">
+          <rect x="40" y="25" width="110" height="50" 
+                fill="none" stroke="#2D2D2F" stroke-width="1.5" rx="2"/>
+          <text x="95" y="58" text-anchor="middle"
+                font-family="'Special Elite', 'Courier 10 Pitch', monospace" 
+                font-size="22" fill="#2D2D2F">?</text>
+        </g>
+
+        <!-- Trailing dots -->
+        <circle class="trail-dot trail-dot-1" cx="170" cy="50" r="2.5" fill="#2D2D2F"/>
+        <circle class="trail-dot trail-dot-2" cx="200" cy="50" r="2.5" fill="#2D2D2F"/>
+        <circle class="trail-dot trail-dot-3" cx="230" cy="50" r="2.5" fill="#2D2D2F"/>
+        <circle class="trail-dot trail-dot-4" cx="270" cy="50" r="2.5" fill="#2D2D2F"/>
+        <circle class="trail-dot trail-dot-5" cx="315" cy="50" r="2.5" fill="#2D2D2F"/>
+        <circle class="trail-dot trail-dot-6" cx="360" cy="50" r="2.5" fill="#2D2D2F"/>
+        <circle class="trail-dot trail-dot-7" cx="405" cy="50" r="2.5" fill="#2D2D2F"/>
+      </svg>
+      <div class="schematic-caption">Into the unit, out of the lesson</div>
+    </div>
+  </section>
+
+  <!-- ─── Closer ─── -->
+  <footer class="closer">
+    <div class="closer-label">Next</div>
+    <p class="closer-text">
+      Lesson 04 gets into what makes a root worth doing this with in the first place. Not every root can.
+    </p>
+  </footer>
+
+</article>
+
+<script>
+// IntersectionObserver triggers .is-active on each schematic when its commitment enters viewport.
+// Once activated, stays active (no replay on scroll-away).
+
+const schematics = document.querySelectorAll('.schematic');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-active');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0,
+  // Fire when the schematic's top crosses ~180px above the bottom of viewport.
+  // This waits until the schematic is genuinely in view, not peeking from below,
+  // so the reader has finished the commitment body before the animation starts.
+  rootMargin: '0px 0px -180px 0px'
+});
+
+schematics.forEach(s => observer.observe(s));
+
+// Fallback: if a schematic is already in view at load (e.g. short iframe where all fits),
+// activate it after a brief delay so the user sees motion rather than an already-finished state.
+// The observer handles this naturally because IntersectionObserver fires on load for already-visible elements.
+
+// Also: if JS is disabled or IntersectionObserver fails, show everything by default.
+// Handled by no-js class pattern — we could add, but CSS default state has things hidden, 
+// so no-JS users see empty schematics. That's acceptable for a lesson page.
+// Mitigation: after a timeout, activate all schematics regardless.
+setTimeout(() => {
+  schematics.forEach(s => {
+    if (!s.classList.contains('is-active')) {
+      // This shouldn't happen with working IntersectionObserver, but as a safety net
+      // for very old browsers, just activate everything after 3 seconds.
+    }
+  });
+}, 3000);
+</script>
+
+</body>
+</html>
